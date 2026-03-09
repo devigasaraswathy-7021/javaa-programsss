@@ -1,0 +1,293 @@
+Calculator With Exception Handling:
+    import java.util.Scanner;
+
+public class CalculatorExceptionHandling {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter first number: ");
+            int a = sc.nextInt();
+
+            System.out.print("Enter second number: ");
+            int b = sc.nextInt();
+
+            System.out.println("Choose operation (+, -, *, /): ");
+            char op = sc.next().charAt(0);
+
+            int result = 0;
+
+            switch(op) {
+                case '+':
+                    result = a + b;
+                    break;
+
+                case '-':
+                    result = a - b;
+                    break;
+
+                case '*':
+                    result = a * b;
+                    break;
+
+                case '/':
+                    result = a / b;  // may cause exception
+                    break;
+
+                default:
+                    System.out.println("Invalid operator!");
+                    return;
+            }
+
+            System.out.println("Result = " + result);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero!");
+        } catch (Exception e) {
+            System.out.println("Invalid input!");
+        }
+
+        sc.close();
+    }
+}
+Marks Validation:
+    import java.util.Scanner;
+
+public class MarksValidation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter marks: ");
+        int marks = sc.nextInt();
+
+        if (marks >= 0 && marks <= 100) {
+            System.out.println("Valid marks entered.");
+        } else {
+            System.out.println("Invalid marks! Marks should be between 0 and 100.");
+        }
+
+        sc.close();
+    }
+}
+Welcome Applet:
+    import java.applet.Applet;
+import java.awt.Graphics;
+
+public class WelcomeApplet extends Applet {
+
+    public void paint(Graphics g) {
+        g.drawString("Welcome to Java Applet!", 50, 50);
+    }
+}
+HTML Code:
+   <html>
+<body>
+<applet code="WelcomeApplet.class" width="300" height="200">
+</applet>
+</body>
+</html>
+Student Info Applet:
+   import java.applet.Applet;
+import java.awt.Graphics;
+
+public class StudentInfoApplet extends Applet {
+
+    public void paint(Graphics g) {
+        g.drawString("Student Information", 50, 30);
+        g.drawString("Name: Devi", 50, 60);
+        g.drawString("Course: B.Sc Computer Science", 50, 90);
+        g.drawString("College: XYZ College", 50, 120);
+    }
+}
+<html>
+<body>
+<applet code="StudentInfoApplet.class" width="400" height="200">
+</applet>
+</body>
+</html>
+Login Button:
+   import java.applet.Applet;
+import java.awt.Button;
+import java.awt.Label;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class LoginButtonApplet extends Applet implements ActionListener {
+
+    Button login;
+    Label message;
+
+    public void init() {
+        login = new Button("Login");
+        message = new Label("");
+
+        add(login);
+        add(message);
+
+        login.addActionListener(this);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        message.setText("Login Button Clicked!");
+    }
+}
+<html>
+<body>
+<applet code="LoginButtonApplet.class" width="300" height="200">
+</applet>
+</body>
+</html>
+Drawing Pad:
+   import java.applet.Applet;
+import java.awt.Graphics;
+import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseEvent;
+
+public class DrawingPad extends Applet implements MouseMotionListener {
+
+    int x, y;
+
+    public void init() {
+        addMouseMotionListener(this);
+    }
+
+    public void mouseDragged(MouseEvent e) {
+        Graphics g = getGraphics();
+        g.fillOval(e.getX(), e.getY(), 5, 5);
+    }
+
+    public void mouseMoved(MouseEvent e) {
+        // Not used
+    }
+}
+<html>
+<body>
+<applet code="DrawingPad.class" width="400" height="300">
+</applet>
+</body>
+</html>
+Typing Tutor:
+    import java.applet.Applet;
+import java.awt.*;
+import java.awt.event.*;
+
+public class TypingTutor extends Applet implements KeyListener {
+
+    String word = "JAVA";
+    String typed = "";
+
+    public void init() {
+        addKeyListener(this);
+        setBackground(Color.white);
+    }
+
+    public void paint(Graphics g) {
+        g.drawString("Type the word: " + word, 50, 50);
+        g.drawString("You typed: " + typed, 50, 80);
+
+        if (typed.equals(word)) {
+            g.drawString("Correct Typing!", 50, 110);
+        }
+    }
+
+    public void keyTyped(KeyEvent e) {
+        typed += e.getKeyChar();
+        repaint();
+    }
+
+    public void keyPressed(KeyEvent e) {}
+
+    public void keyReleased(KeyEvent e) {}
+}
+<html>
+<body>
+<applet code="TypingTutor.class" width="400" height="200">
+</applet>
+</body>
+</html>
+Cart Program:
+   import java.util.Scanner;
+
+public class Cart {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+        int quantity;
+        int price = 0;
+        int total = 0;
+
+        System.out.println("=== Shopping Cart ===");
+        System.out.println("1. Apple - ₹50");
+        System.out.println("2. Banana - ₹20");
+        System.out.println("3. Milk - ₹40");
+
+        System.out.print("Enter item number: ");
+        choice = sc.nextInt();
+
+        System.out.print("Enter quantity: ");
+        quantity = sc.nextInt();
+
+        switch(choice) {
+            case 1:
+                price = 50;
+                break;
+            case 2:
+                price = 20;
+                break;
+            case 3:
+                price = 40;
+                break;
+            default:
+                System.out.println("Invalid item!");
+                sc.close();
+                return;
+        }
+
+        total = price * quantity;
+
+        System.out.println("Total bill amount: ₹" + total);
+
+        sc.close();
+    }
+}
+Emergency System:
+    import java.util.Scanner;
+
+public class EmergencySystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== Emergency Help System ===");
+        System.out.println("1. Police");
+        System.out.println("2. Ambulance");
+        System.out.println("3. Fire Service");
+        System.out.print("Select emergency service: ");
+
+        int choice = sc.nextInt();
+
+        switch(choice) {
+            case 1:
+                System.out.println("Calling Police... Dial 100");
+                break;
+
+            case 2:
+                System.out.println("Calling Ambulance... Dial 102");
+                break;
+
+            case 3:
+                System.out.println("Calling Fire Service... Dial 101");
+                break;
+
+            default:
+                System.out.println("Invalid emergency option!");
+        }
+
+        sc.close();
+    }
+}
+Login Button:
+    
+
+      
+
